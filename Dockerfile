@@ -17,4 +17,4 @@ COPY . .
 EXPOSE 3000
 
 # Comando para rodar a app
-CMD ["npm", "start"]
+CMD ["npm", "run", "start"]
