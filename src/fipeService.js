@@ -2,9 +2,6 @@ const axios = require('axios');
 
 async function getFipeData(marca, modelo, ano, tipoVeiculo) {
     try {
-        // Nota: Essa API usa IDs numéricos. Para simplificar, 
-        // assumimos que você passará os IDs corretos na URL.
-        // Ex: /fipe/21/4828/2013-1 (Fiat Palio 2013)
         const apiKey = process.env.FIPE_API_KEY;
         const apiBaseUrl = process.env.FIPE_BASE_URL;
         

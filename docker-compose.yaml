@@ -1,26 +1,18 @@
 services:
-  app:
-    build: .
-    env_file:
-      - .env
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
-    command: npm run dev
-    # Mapeando a porta usando a variável do .env
-    # Formato: "PORTA_EXTERNA:PORTA_INTERNA"
-    ports:
-      - "${PORT}:${PORT}" 
-    environment:
-      # Aqui você usa a sintaxe ${NOME_DA_VAR}
-      - REDIS_HOST=${REDIS_HOST}
-      - REDIS_PORT=${REDIS_PORT}
-      - FIPE_API_KEY=${FIPE_API_KEY}
-    depends_on:
-      - cache_db
-
   cache_db:
     image: redis:alpine
     ports:
       - "${REDIS_PORT}:${REDIS_PORT}"
+
+  db_fipe:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:${DB_PORT}"
     restart: always
+
+volumes:
+  postgres_data:
